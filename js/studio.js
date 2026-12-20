@@ -105,47 +105,6 @@ for(const spread of document.querySelectorAll('.spread')){
   controls.hidden=false;
 }
 
-// A deterministic illustration: minutes after 10 PM, no live travel data.
-const delay = document.querySelector('#delay');
-if (delay) {
-  const time = minutes => (10+Math.floor(minutes/60))+':'+String(minutes%60).padStart(2,'0')+' PM';
-  const advice = document.querySelector('.advice');
-  const margin = document.querySelector('#margin');
-  const buffer = document.querySelector('#buffer');
-  const draft = document.querySelector('#ride-draft');
-  const minutes = n => n+' minute'+(n===1?'':'s');
-  function updateTrip(){
-    const arrival = Number(delay.value);
-    const platform = arrival+35, spare = 75-platform;
-    delay.setAttribute('aria-valuetext',time(arrival));
-    document.querySelector('#gate').textContent=time(arrival);
-    document.querySelector('#platform').textContent=time(platform);
-    margin.firstChild.nodeValue=spare<0?'After departure':'Time to spare';
-    margin.querySelector('b').textContent=Math.abs(spare)+' min';
-    let headline, note;
-    const preferred=Number(buffer.value);
-    if(spare>=preferred){
-      headline='I’d take the train.';
-      note='You have '+minutes(spare)+' before departure. That meets your '+preferred+'-minute buffer if the transfer runs on time.';
-      draft.textContent='I’m on track for the 11:15. I’ll confirm once I’m on board before you head out.';
-    } else if(spare>0){
-      headline='It’s possible, but I wouldn’t count on it.';
-      note='You’re '+minutes(preferred-spare)+' short of your preferred buffer. I’d ask your ride to wait for confirmation and keep the night bus as a backup.';
-      draft.textContent='It’s going to be tight. Please wait for my text before leaving for the station.';
-    } else {
-      headline='I’d plan another way home.';
-      note=(spare===0?'You’d reach the platform as the train leaves.':'You’d reach the platform '+minutes(-spare)+' after departure.')+' The 11:55 bus gives you '+minutes(115-arrival-10)+' to spare. I’d take it instead of paying for a car.';
-      draft.textContent='I’ll miss the last train. Please don’t drive to the station. I’ll text when I’m on my way home.';
-    }
-    advice.querySelector('strong').textContent=headline;
-    advice.querySelector('div').textContent=note;
-  }
-  buffer.addEventListener('change',updateTrip);
-  delay.addEventListener('input',updateTrip);
-  updateTrip();
-  delay.parentElement.hidden=false;
-}
-
 // Load films near the reader. Honor pause, reduced motion and data saving.
 if(window.IntersectionObserver && !navigator.connection?.saveData){
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');

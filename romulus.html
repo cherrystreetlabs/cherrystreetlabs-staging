@@ -11,58 +11,32 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/csl/cherry-ink.svg">
 <link rel="stylesheet" href="css/workflow.css">
-<script defer src="js/workflow.js?v=16"></script><link rel="stylesheet" href="css/studio.css?v=17">
+<script defer src="js/workflow.js?v=18"></script><link rel="stylesheet" href="css/studio.css?v=18">
 <script>
 if (window.IntersectionObserver && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('preparing');
   setTimeout(() => document.documentElement.classList.remove('preparing'), 1800);
 }
 </script>
-<script defer src="js/studio.js?v=17"></script><meta name="description" content="A personal AI concierge that remembers preferences, adapts when plans change, and carries work through to review."></head>
+<script defer src="js/studio.js?v=18"></script><meta name="description" content="How we built Romulus to coordinate research, engineering, and review across studio projects."></head>
 <body class="studio"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap mast"><a href="index.html" class="word" aria-label="Cherry Street Labs home"><img src="assets/csl/signature.svg" width="174" height="33" alt="Cherry Street Labs"></a><nav aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#who-we-are">Our story</a><a href="pricing.html">Pricing</a></nav><a class="contact" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a call ↗</a></header><main id="main"><a class="back" href="index.html#work">← All projects</a><article class="case"><p class="folio">Personal AI concierge</p>
- <h1>Romulus</h1>
- <h2>Your flight is late. The last train isn’t.</h2>
- <p class="lede">We built Romulus to remember what matters when plans change. Say your flight slips by half an hour. Should the person picking you up at the station still leave the house?</p>
- <a class="turn jump" href="#overnight">See how we use Romulus at the studio ↓</a>
- <figure class="vista"><img src="assets/csl/last-train.webp" alt="An arriving flight and a late train on opposite sides of the city" width="2172" height="724" fetchpriority="high"></figure>
- <section class="connection" aria-labelledby="try-trip">
- <p class="folio">An interactive example · Fictional timetable</p>
- <h3 id="try-trip">Can I still make it?</h3>
- <p>The last train leaves at 11:15 PM. It takes 35 minutes to reach the platform. A night bus leaves the terminal at 11:55. It takes 10 minutes to reach the bus stop.</p>
- <div class="flight-control" hidden>
- <label for="delay">Change your arrival time</label>
- <input type="range" id="delay" min="0" max="75" step="5" value="35" aria-valuetext="10:35 PM">
- <label class="buffer-label" for="buffer">I want <select id="buffer"><option value="5">5 minutes</option><option selected value="15">15 minutes</option><option value="30">30 minutes</option></select> to spare.</label>
- </div>
- <div class="timetable">
- <div>At the gate<b id="gate">10:35 PM</b></div><div>At the platform<b id="platform">11:10 PM</b></div><div id="margin">Time to spare<b>5 min</b></div>
- </div>
- <div class="advice" aria-live="polite" aria-atomic="true"><strong>It’s possible, but I wouldn’t count on it.</strong><div>You prefer a 15-minute buffer. With only five minutes to spare, I’d ask your ride to wait for confirmation.</div></div>
- <blockquote class="draft-ride"><small>Draft for your ride · Not sent</small><span id="ride-draft">It’s going to be tight. Please wait for my text before leaving for the station.</span></blockquote>
- <small>Illustrative scenario. No live travel data, bookings, or messages.</small>
- </section>
- <section class="essay"><h3>The part a timetable can’t tell you.</h3>
- <p>Two travelers on the same flight might want different advice. One travels light and likes a close connection. The other has a suitcase and would rather pay for a ride than sprint across a station.</p>
- <p>We designed Romulus to remember the difference. The arithmetic stays simple. A saved preference changes the recommendation. Committing money or contacting someone still takes permission.</p></section>
- <section class="nightshift" id="overnight">
- <div class="essay"><p class="folio">Inside Cherry Street Labs · Studio use</p>
- <h3>We gave Romulus the night shift.</h3>
- <p>The assignment was this website. Give the project stories more depth, make the artwork feel like Cherry Street, and leave a working version for us to review in the morning.</p>
- <p>Romulus read the studio brief alongside the portfolio. He found a real onboarding sequence to show for Tavola, built the interactive travel example above, and tested both on staging. Publishing to the live site stayed with us.</p></div>
- <figure class="reel studio-tour"><video muted playsinline controls preload="none" aria-label="A recording of this staging build, from the studio introduction to the project index." poster="assets/csl/studio-tour.jpg"  src="assets/csl/studio-tour.mp4"></video><figcaption>A recording of this staging build, from the studio introduction to the project index.</figcaption></figure>
- <div class="essay"><h3>A decision he carried across drafts.</h3>
- <p>In an earlier pass, we’d cut an example from the pricing page. The same copy was still sitting inside a form field, three clicks away. Romulus caught it while walking through the site as a prospective client.</p>
- <p>There was a larger problem, too. A contractor, a founder, and a referral partner all arrived at the same question. Now the form picks up where each page leaves off.</p></div>
- </section>
- <figure class="handover"><figcaption>Three routes through this site · Try the forms</figcaption>
-<a href="brief.html?topic=tavola"><span>Product</span>What would you like customers to be able to do? <i>→</i></a>
-<a href="brief.html?topic=contractors"><span>Contractor</span>Where does billing get hard to check? <i>→</i></a>
-<a href="brief.html?topic=partners"><span>Partner</span>What would your client like to change? <i>→</i></a></figure>
- <figure class="measure"><div><strong>50</strong>page and screen-size checks</div><figcaption>In the previous staging review, Romulus checked ten pages at five widths and tested five paths to an email draft. Those were browser checks, not customer visits. No inquiry was sent.</figcaption></figure>
- <section class="essay"><h3>What keeps it practical?</h3><p>A short lookup and a design review don’t need the same resources. In an earlier version of Romulus, we changed how tasks were assigned to models. The project review recorded a 74% drop in spending with one provider, OpenRouter. That comparison covers provider charges, not total operating costs.</p></section>
- <a class="turn following" href="vesuvius.html">Next project: Cohors Vesuviana →</a>
- <section class="end"><h2>What would you hand off tonight?</h2><a class="book" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a free intro call <span aria-hidden="true">↗</span></a><a class="quiet" href="brief.html?topic=romulus">Write to us instead →</a></section></article></main>
+<header class="wrap mast"><a href="index.html" class="word" aria-label="Cherry Street Labs home"><img src="assets/csl/signature.svg" width="174" height="33" alt="Cherry Street Labs"></a><nav aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#who-we-are">Our story</a><a href="pricing.html">Pricing</a></nav><a class="contact" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a call ↗</a></header><main id="main"><a class="back" href="index.html#work">← All projects</a><article class="case"><p class="folio">Studio project · AI systems</p>
+<h1>Romulus</h1>
+<p class="lede">We built Romulus so one person could direct a team of AI agents across several products, from the first research question to the final release.</p>
+<div class="print window portrait17" role="img" aria-label="A notebook and an espresso at a Manhattan window"></div>
+<section class="essay">
+<h2>Picking up where we left off.</h2>
+<p>With ten hours a week to build, we kept losing time explaining what we’d already tried, what we’d ruled out, and why.</p>
+<p>Romulus keeps that history with each project. He turns a decision into a brief, assigns the work, and checks the result against the original request. We decide what’s worth building and when it’s ready to ship.</p>
+</section>
+<section class="essay chronicle">
+<p class="folio">In practice · Chronicle</p>
+<h2>One history puzzle a day.</h2>
+<p>For Chronicle, we wanted the game to get harder as the week went on. We set the pace. Romulus translated it into rules for the puzzles, coordinated the build, and checked the game before release.</p>
+<p>We built a library of 90 puzzles around that weekly rhythm.</p>
+</section>
+<a class="turn following" href="vesuvius.html">Next project: Cohors Vesuviana →</a>
+ <section class="end"><h2>What’s your team working on?</h2><a class="book" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a free intro call <span aria-hidden="true">↗</span></a><a class="quiet" href="brief.html?topic=romulus">Write to us instead →</a></section></article></main>
 <footer class="wrap">
 <div><a href="index.html" class="word" aria-label="Cherry Street Labs home"><img src="assets/csl/signature.svg" width="174" height="33" alt="Cherry Street Labs"></a>
 <p>Design and engineering studio<br>New York City</p></div>

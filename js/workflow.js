@@ -36,7 +36,7 @@
     ["contractors", "Where does billing get hard to check?"],
     ["pricing", "What would you like us to estimate?"],
     ["tavola", "What would you like customers to be able to do?"],
-    ["romulus", "What would you like an assistant to remember or prepare?"],
+    ["romulus", "Where could your team use another pair of hands?"],
     ["daylight", "Who needs to see the same work differently?"],
     ["vesuvius", "Which decisions need a second set of eyes?"]
   ]);
