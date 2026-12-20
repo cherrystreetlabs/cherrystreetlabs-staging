@@ -1,0 +1,76 @@
+(() => {
+  "use strict";
+  // Leave empty until a separate, authorized receiver passes the documented tests.
+  const RECEIVER = "";
+  const labels = ["direct","contractor","partner","pricing","jobtread","instagram","tiktok","google","facebook","make","referral"];
+  const params = new URLSearchParams(location.search);
+  const supplied = params.get("source") || params.get("utm_source");
+  const path = location.pathname.split("/").pop();
+  const entry = labels.includes(supplied) ? supplied : null;
+  const pageSource = {"pricing.html":"pricing","partners.html":"partner","contractors.html":"contractor"}[path];
+  // Propagate a single approved label on this navigation only. No persistent IDs.
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute("href");
+    if (!/^[a-z]+\.html([?#]|$)/.test(raw)) return;
+    const url = new URL(raw,location.href);
+    const label = entry || (raw.startsWith("brief.html") && pageSource);
+    if (label) {
+      url.searchParams.set("source", label);
+      a.setAttribute("href", raw.split(/[?#]/)[0]+url.search+url.hash);
+    }
+  });
+  const rows = Array.from(document.querySelectorAll("[data-row]"));
+  rows.forEach(b => b.addEventListener("click", () => {
+    rows.forEach(row => {
+      row.setAttribute("aria-pressed", String(row === b));
+      document.getElementById("record-"+row.dataset.row).hidden = row !== b;
+    });
+  }));
+  const byId = id => document.getElementById(id);
+  const form = byId("intake");
+  if (!form) return;
+  const field = name => form.elements.namedItem(name);
+  field("source").value = entry || "direct";
+  const active = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(RECEIVER) && !!window.crypto?.randomUUID && location.protocol === "https:";
+  if (active) {
+    form.action = RECEIVER;
+    field("request_id").value = crypto.randomUUID();
+    byId("notice").textContent = "Sending this form stores your details in our private Google Sheet and opens a separate receipt page. Wait for confirmation there.";
+    byId("submit").textContent = "Send my brief →";
+  }
+  form.addEventListener("input", () => {
+    byId("draft").hidden = true;
+    field("workflow").setCustomValidity("");
+    if (active) field("request_id").value = crypto.randomUUID();
+  });
+  form.addEventListener("submit", event => {
+    const v = n => field(n).value.trim();
+    if (!v("workflow") || v("website")) {
+      event.preventDefault();
+      field("workflow").setCustomValidity("Please describe your project.");
+      form.reportValidity();
+      return;
+    }
+    if (active) return; // normal form navigation. No local success state.
+    event.preventDefault();
+    const msg = ["Hello Cherry Street Labs,","","What we’d like to build or improve",v("workflow"),"",
+      "Our tools — "+(v("tools")||"Unsure"),"Frequency — "+v("frequency"),
+      "Starting point — "+field("budget").selectedOptions[0].textContent,
+      "Reply to — "+v("email"),"Source — "+v("source")].join("\n");
+    byId("message").value = msg;
+    byId("compose").href = "mailto:ciao@cherrystreetlabs.com?subject=Project%20inquiry&body="+encodeURIComponent(msg);
+    byId("draft").hidden = false;
+    byId("feedback").textContent = "";
+    byId("draft-title").focus();
+  });
+  byId("copy").addEventListener("click",async () => {
+    try {
+      await navigator.clipboard.writeText(byId("message").value);
+      byId("feedback").textContent = "Copied. Paste the message into your email app to send it.";
+    } catch {
+      byId("message").focus(); byId("message").select();
+      byId("feedback").textContent = "Select and copy the draft above.";
+    }
+  });
+  form.hidden = false;
+})();
