@@ -260,7 +260,7 @@ header.mast nav a,.studio header.mast nav a{font-size:14px}
 .reel figcaption{font-size:13px;line-height:1.5;color:var(--m);max-width:58ch;margin:18px auto 0}
 .case .portrait17{margin:40px auto 0;max-width:670px}
 .case .essay h2{font-size:clamp(32px,3vw,42px);margin:0 0 18px;text-wrap:pretty}
-.case .chronicle{border-top:1px solid var(--line);padding-top:44px;margin-bottom:24px}
+.case .review-notes{border-top:1px solid var(--line);padding-top:44px;margin-bottom:24px}
 .fees .terms18{max-width:540px;margin:0 auto 42px}
 .fees .terms18 p{font-size:15px}
 .fees dl{margin:46px auto 36px}
