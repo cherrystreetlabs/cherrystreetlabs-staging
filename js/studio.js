@@ -88,3 +88,21 @@
     target.getAnimations({subtree:true}).forEach(a=>{if(running.has(a))a.cancel()});
   });
 })();
+
+// Without scripting, all three readings stay in the document.
+for(const spread of document.querySelectorAll('.spread')){
+  const controls=spread.querySelector('.choices');
+  const buttons=[...controls.children];
+  const drawings=spread.querySelectorAll('.panorama g');
+  function select(index){
+    buttons.forEach((button,i)=>{
+      const active=i===index;
+      button.setAttribute('aria-pressed',String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+      drawings[i].classList.toggle('dim',!active);
+    });
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+  select(0);
+  controls.hidden=false;
+}
