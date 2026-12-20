@@ -8,9 +8,17 @@
     running.add(a);
     a.onfinish=a.oncancel=()=>running.delete(a);
   }
+  const root=document.documentElement;
+  let io;
+  function stop(){
+    io?.disconnect();
+    root.classList.remove('preparing');
+    document.querySelectorAll('.waiting').forEach(el=>el.classList.remove('waiting'));
+    running.forEach(a=>a.cancel());
+  }
   function preference(){
     if(replay) replay.disabled=reduce.matches;
-    if(reduce.matches) running.forEach(a=>a.cancel());
+    if(reduce.matches) stop();
   }
   preference();
   reduce.addEventListener('change',preference);
@@ -47,20 +55,36 @@
       text.replaceWith(...parts);
     }
   }
-  const io=new IntersectionObserver(entries=>{
+  // Never rewind content if the initial load timed out or motion was off.
+  if(!root.classList.contains('preparing'))return;
+  io=new IntersectionObserver(entries=>{
     for(const {target:el,isIntersecting} of entries){
       if(!isIntersecting)continue;
       io.unobserve(el);
+      el.classList.remove('waiting');
       if(reduce.matches||el.matches(':focus-within'))continue;
       if(el.matches('svg')){
         pen(el);
         focus(el);
       }else if(el.matches('h1,h2,h3,p:not(.folio)')){
         words(el,el.closest('.cover')?(el.matches('h1')?200:430):0);
-      }else focus(el);
+      }else focus(el,el.closest('.cover')?650:0);
     }
   },{rootMargin:'0px 0px -7% 0px',threshold:.08});
-  document.querySelectorAll('main h1,main h2,main h3,main p,main .plate,main svg,.fees dl>div').forEach(el=>{
-    if(!el.closest('.plate')||el.matches('.plate'))io.observe(el);
+  const targets='main :is(h1,h2,h3,p,.plate,svg,.book,.quiet,.turn,.back,.work10 a>span,.caption),.fees dl>div,header .contact';
+  document.querySelectorAll(targets).forEach(el=>{
+    if(el.closest('.plate') && !el.matches('.plate'))return;
+    el.classList.add('waiting');
+    io.observe(el);
+  });
+  root.classList.remove('preparing');
+  // Keyboard users should never tab to an invisible action.
+  document.addEventListener('focusin',({target})=>{
+    if(!target.matches("a,button,summary"))return;
+    for(const el of [target,...target.querySelectorAll('.waiting')]){
+      io.unobserve(el);
+      el.classList.remove('waiting');
+    }
+    target.getAnimations({subtree:true}).forEach(a=>{if(running.has(a))a.cancel()});
   });
 })();

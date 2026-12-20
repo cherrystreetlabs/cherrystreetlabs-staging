@@ -11,8 +11,14 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/csl/cherry-ink.svg">
 <link rel="stylesheet" href="css/workflow.css">
-<script defer src="js/workflow.js"></script><link rel="stylesheet" href="css/studio.css?v=10">
-<script defer src="js/studio.js?v=10"></script></head>
+<script defer src="js/workflow.js"></script><link rel="stylesheet" href="css/studio.css?v=11">
+<script>
+if (window.IntersectionObserver && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('preparing');
+  setTimeout(() => document.documentElement.classList.remove('preparing'), 1800);
+}
+</script>
+<script defer src="js/studio.js?v=11"></script></head>
 <body class="studio"><a href="#main" class="skip">Skip to content</a>
 <header class="wrap"><nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#who-we-are">Our story</a><a href="pricing.html">Pricing</a></nav><a class="contact" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a call ↗</a></header><main id="main"><section class="cover">
   <button class="replay" type="button" aria-label="Cherry Street Labs — replay drawing"><svg class="ink fruit" aria-hidden="true" viewBox="0 0 160 135" fill="none" stroke-linecap="round" stroke-width="3" stroke="#c22035"><path d="M43 83C78 68 86 30 92 12Q84 38 111 69"/><path d="M87 24Q50 9 15 47Q62 50 87 24"/><path d="M77 28L38 39"/><path d="M41 81C8 65 6 122 37 125C74 130 82 73 46 82"/><path d="M106 67C79 51 75 105 108 108C145 111 149 54 111 68"/><path d="M25 97Q25 91 32 88"/><path d="M95 83Q95 77 100 75"/></svg><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ink signature" viewBox="0 0 379 72" fill="none" stroke-linecap="round" stroke-linejoin="round">
