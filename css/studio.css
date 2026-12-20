@@ -109,3 +109,23 @@ header .contact{font:500 14px var(--sans);text-decoration:none;color:var(--red)}
  .fees dl div{display:block}
  .fees dd:first-of-type{margin:7px 0 12px;color:var(--red)}
 }
+.work10 a>span{max-width:26ch;margin:12px auto 0;line-height:1.55;font-size:14px;text-wrap:pretty}
+.case>h2{margin-bottom:18px}
+.case .credits{font-size:14px;margin:0 auto 40px;color:var(--m);text-wrap:balance}
+.case .essay{max-width:545px;margin:64px auto}
+.case .essay h3{font-size:clamp(32px,3vw,41px);line-height:1.1;margin-bottom:20px}
+.case .essay details{padding:18px 0;border-block:1px solid var(--line)}
+.case .essay summary{color:var(--red)}
+.inkpair{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-block:1px solid var(--line);padding:52px 0}
+.inkpair figure{margin:0}
+.inkpair svg{width:min(64%,214px);display:block;margin:0 auto 30px;overflow:visible}
+.inkpair h3{font-size:clamp(25px,2.3vw,32px)}
+.inkpair p{font-size:14px;max-width:30ch;margin:12px auto 0;text-wrap:balance}
+.following{margin-bottom:32px;color:var(--red)}
+@media(max-width:600px){
+ .inkpair{grid-template-columns:1fr;gap:46px;padding:36px 0}
+ .inkpair svg{width:155px;margin-bottom:18px}
+ .case .essay{margin:44px auto}
+ .work10 a>span{font-size:13px}
+ .case .essay dl{gap:12px;font-size:14px}
+}
