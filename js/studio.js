@@ -1,127 +1,66 @@
-// Each line is complete without JS. Only the drawing, never the text, waits for a pen.
+// One reading pass: let focus travel through a line rather than blurring a whole screen.
 (() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const replay = document.querySelector('.replay');
-  if (!replay) return;
-  const strokes = new Set();
-  function draw(svg) {
-    if (motion.matches) return;
-    const fruit = svg.classList.contains('fruit');
-    svg.querySelectorAll('path').forEach((path,i) => {
-      path.getAnimations().forEach(a => a.cancel());
-      const length = path.getTotalLength()+1;
-      const pen = path.animate([
-        {strokeDasharray:length+'px',strokeDashoffset:length+'px'},
-        {strokeDasharray:length+'px',strokeDashoffset:'0px'}
-      ],{duration:fruit?650:550,delay:fruit?i*175:i*43,fill:'backwards',easing:'cubic-bezier(.35,0,.24,1)'});
-      strokes.add(pen);
-      pen.onfinish = pen.oncancel = () => strokes.delete(pen);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const replay=document.querySelector('.replay');
+  const running=new Set();
+  function play(node,frames,options){
+    const a=node.animate(frames,{fill:'backwards',...options});
+    running.add(a);
+    a.onfinish=a.oncancel=()=>running.delete(a);
+  }
+  function preference(){
+    if(replay) replay.disabled=reduce.matches;
+    if(reduce.matches) running.forEach(a=>a.cancel());
+  }
+  preference();
+  reduce.addEventListener('change',preference);
+  if(!window.IntersectionObserver || !Element.prototype.animate) return;
+  function pen(svg){
+    const building=svg.classList.contains('block');
+    const paths=svg.querySelectorAll('path');
+    paths.forEach((path,i)=>{
+      path.getAnimations().forEach(a=>a.cancel());
+      const length=path.getTotalLength()+1;
+      play(path,[{strokeDasharray:length+'px',strokeDashoffset:length+'px'},
+        {strokeDasharray:length+'px',strokeDashoffset:'0px'}],
+        {duration:building?900:780,delay:(building?2150:880)*i/paths.length,easing:'ease-in-out'});
     });
   }
-  function sync() {
-    replay.disabled = motion.matches;
-    if (motion.matches) strokes.forEach(a=>a.cancel());
+  if(replay) replay.onclick=()=>replay.querySelectorAll('svg').forEach(pen);
+  function focus(el,delay=0){
+    play(el,[{filter:'blur(12px)',opacity:0},{filter:'blur(0px)',opacity:1}],
+      {duration:1380,delay,easing:'ease-out'});
   }
-  sync();
-  motion.addEventListener('change',sync);
-  replay.onclick = () => draw(replay.firstElementChild);
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      if (motion.matches) continue;
-      if (target.matches('svg')) draw(target);
-      else target.querySelectorAll('.note > *').forEach((el,i) => {
-        const a=el.animate([{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],
-          {duration:540,delay:i*235,fill:'backwards',easing:'ease-out'});
-        strokes.add(a);
-        a.onfinish=a.oncancel=()=>strokes.delete(a);
+  function words(el,delay){
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    let i=0;
+    for(const text of nodes){
+      const parts=text.data.split(/(\s+)/).map(word=>{
+        if(!word.trim())return word;
+        const span=document.createElement('span');
+        span.textContent=word;
+        focus(span,delay+Math.min(650,i++*24));
+        return span;
       });
+      text.replaceWith(...parts);
     }
-  },{threshold:.24});
-  document.querySelectorAll('.ink,.home').forEach(el=>observer.observe(el));
-})();
-
-// Keep the native disclosures if dialog is unavailable.
-(() => {
-  const work = document.querySelector('#work');
-  if (!work) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const active = new Set();
-  function focusIn(el, delay=0) {
-    if (reduced.matches || !el.animate || el.matches(':focus-within')) return;
-    const a=el.animate([
-      {filter:'blur(9px)',opacity:.14,transform:'translateY(6px)'},
-      {filter:'blur(0px)',opacity:1,transform:'translateY(0)'}
-    ],{duration:820,delay,easing:'cubic-bezier(.21,.62,.28,1)',fill:'backwards'});
-    active.add(a);
-    a.oncancel=a.onfinish=()=>active.delete(a);
   }
-  reduced.addEventListener('change',()=>active.forEach(a=>a.cancel()));
-  document.addEventListener('focusin',e=>active.forEach(a=>{
-    if(a.effect.target.contains(e.target)) a.finish();
-  }));
-  const pieces=[...work.querySelectorAll('.piece')];
-  const dialog=document.createElement('dialog');
-  const labels=['At-home concierge','Independent research','Dining concierge','Prior in-house work'];
-  if (dialog.showModal) {
-    const shelf=document.createElement('div');
-    shelf.className='shelf';
-    work.querySelector('h2').after(shelf);
-    dialog.className='reading';
-    dialog.setAttribute('aria-labelledby','work-title');
-    dialog.innerHTML='<button type="button" aria-label="Close project" autofocus>×</button><h3 id="work-title"></h3><p class="subtitle"></p><div class="leaf"></div>';
-    work.append(dialog);
-    dialog.querySelector('button').onclick=()=>dialog.close();
-    dialog.onclick=e=>{
-      if(e.target===dialog && document.elementFromPoint(e.clientX,e.clientY)===dialog){
-        const r=dialog.getBoundingClientRect();
-        if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
-      }
-    };
-    pieces.forEach((piece,i)=>{
-      const name=piece.querySelector('summary span').textContent;
-      const button=document.createElement('button');
-      button.type='button';
-      button.setAttribute('aria-haspopup','dialog');
-      button.innerHTML='<span class="mini" aria-hidden="true"></span><span></span><small></small>';
-      const mini=button.firstChild;
-      const img=piece.querySelector('.plate img');
-      if(img) mini.append(img.cloneNode()); else mini.textContent='Good morning.';
-      button.children[1].textContent=name;
-      button.lastChild.textContent=labels[i];
-      shelf.append(button);
-      piece.hidden=true;
-      button.onclick=()=>{
-        dialog.querySelector('h3').textContent=name;
-        dialog.querySelector('.subtitle').textContent=piece.querySelector('summary small').textContent;
-        const page=piece.querySelector('.project').cloneNode(true);
-        dialog.querySelector('.leaf').replaceChildren(page);
-        dialog.showModal();
-        dialog.scrollTop=0;
-        focusIn(page);
-      };
-    });
-  }
-  function reveal(){
-    const i=pieces.findIndex(el=>'#'+el.id===location.hash);
-    if(i<0)return;
-    const btn=work.querySelectorAll('.shelf button')[i];
-    if(btn){btn.focus();btn.click()}else pieces[i].open=true;
-  }
-  reveal();
-  window.addEventListener('hashchange',reveal);
-  if(!('IntersectionObserver' in window)) return;
   const io=new IntersectionObserver(entries=>{
-    entries.forEach(({target,isIntersecting})=>{
-      if(!isIntersecting)return;
-      io.unobserve(target);
-      focusIn(target,Number(target.dataset.beat||0));
-    });
-  },{threshold:.08});
-  document.querySelectorAll('.cover .replay,.cover h1,.cover p,.cover .invitation,.chapter h2,.menu8>div,.terms>p,.shelf button,.origin .block,.origin div>p,.close>p').forEach(el=>{
-    if(el.closest('.cover,.shelf'))el.dataset.beat=[...el.parentNode.children].indexOf(el)*115;
-    io.observe(el);
+    for(const {target:el,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      io.unobserve(el);
+      if(reduce.matches||el.matches(':focus-within'))continue;
+      if(el.matches('svg')){
+        pen(el);
+        focus(el);
+      }else if(el.matches('h1,h2,h3,p:not(.folio)')){
+        words(el,el.closest('.cover')?(el.matches('h1')?200:430):0);
+      }else focus(el);
+    }
+  },{rootMargin:'0px 0px -7% 0px',threshold:.08});
+  document.querySelectorAll('main h1,main h2,main h3,main p,main .plate,main svg,.fees dl>div').forEach(el=>{
+    if(!el.closest('.plate')||el.matches('.plate'))io.observe(el);
   });
 })();
