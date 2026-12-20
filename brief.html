@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/csl/cherries.svg">
 <link rel="stylesheet" href="css/workflow.css">
-<script defer src="js/workflow.js"></script><link rel="stylesheet" href="css/studio.css"></head>
+<script defer src="js/workflow.js?v=12"></script><link rel="stylesheet" href="css/studio.css"></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header class="wrap"><a href="index.html" class="word" aria-label="Cherry Street Labs home">Cherry Street <i>Labs</i><img class="seal" src="assets/csl/cherries.svg" alt="" width="23" height="23"></a>
 <nav aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="pricing.html">Pricing</a></nav>
@@ -21,26 +21,22 @@
 <main id="main">
 <section class="wrap grid section briefing">
 <div>
-<p class="eyebrow">Free fit check</p>
-<h1>What do you<br><i>have in mind?</i></h1>
-<p>We’ll look at your idea and reply by email with a practical next step. If your existing tools can cover it, we’ll say so.</p>
+<p class="eyebrow">Free by email</p>
+<h1>What’s on<br>your mind?</h1>
+<p>Tell us about a frustrating part of your day or an idea you’d like to try. We’ll reply with a next step. If your current tools can handle it, we’ll tell you how.</p>
 <p class="aside">No payment or call required. Please leave out client names, credentials and confidential records.</p><a class="textlink" href="pricing.html">See pricing <span aria-hidden="true">→</span></a></div>
 
 <div>
 <form id="intake" hidden method="post" action="#draft">
 
-<label>What would you like to build or improve?
-<textarea required name="workflow" rows="4" maxlength="600" placeholder="Tell us what happens now and what you’d like to change."></textarea></label>
+<label>What happened, or what’s your idea?
+<textarea required name="workflow" rows="4" maxlength="600" placeholder="Two of us answered the same quote request yesterday. Another sat in the inbox for a week."></textarea></label>
 
 <label>Tools you use <small>Optional</small>
 <input name="tools" maxlength="100" placeholder="Email, spreadsheets, a custom app…"></label>
 
-<div class="fields">
-<label>How often would you use it?
-<select name="frequency"><option value="unsure">Unsure</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
-
-<label>Starting point
-<select name="budget"><option value="unsure">Help me decide</option><option value="review">$500 review</option><option value="setup">$1,500 setup</option><option value="integrated">$3,500+ connected</option></select></label></div>
+<input type="hidden" name="frequency" value="unsure">
+<input type="hidden" name="budget" value="unsure">
 
 <label>Your email
 <input type="email" maxlength="180" required name="email" autocomplete="email" placeholder="you@company.com"></label>

@@ -72,8 +72,12 @@ header .contact{font:500 14px var(--sans);text-decoration:none;color:var(--red)}
 .essay dd{margin:0;color:var(--m)}
 .case .end{padding-top:72px}
 .fees>p{margin:20px auto 28px;max-width:54ch}
-.fees .quiet{margin-left:20px}
-.fees dl{margin:64px auto;text-align:left;border-bottom:1px solid var(--line)}
+.fees .example{margin:80px auto 36px}
+.fees .example h2{max-width:21ch;margin:auto}
+.fees .example p:last-child{max-width:49ch;margin:20px auto}
+.fees .answers{text-align:left;max-width:570px;margin:0 auto 56px}
+.fees .answers h3{margin:36px 0 12px}
+.fees dl{margin:36px auto 64px;text-align:left;border-bottom:1px solid var(--line)}
 .fees dl div{padding:28px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr .85fr 2fr;gap:20px;align-items:baseline}
 .fees dt{font:30px/1.12 var(--serif)}
 .fees dd{margin:0;font-size:15px}
@@ -94,7 +98,7 @@ header .contact{font:500 14px var(--sans);text-decoration:none;color:var(--red)}
  .fees dd:last-child{grid-column:1/-1}
  .actions10,.end{flex-direction:column;gap:10px}
  .end h2{margin-bottom:16px}
- .fees .quiet{display:flex;margin:10px 0}
+ .fees .example{margin-top:56px}
  .case,.fees{padding-top:32px}
  .plate{min-height:0}
  .table img{width:135%;max-width:none}

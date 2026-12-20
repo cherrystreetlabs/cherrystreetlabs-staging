@@ -47,15 +47,14 @@
     const v = n => field(n).value.trim();
     if (!v("workflow") || v("website")) {
       event.preventDefault();
-      field("workflow").setCustomValidity("Please describe your project.");
+      field("workflow").setCustomValidity("Tell us about one example or idea.");
       form.reportValidity();
       return;
     }
     if (active) return; // normal form navigation. No local success state.
     event.preventDefault();
-    const msg = ["Hello Cherry Street Labs,","","What we’d like to build or improve",v("workflow"),"",
-      "Our tools — "+(v("tools")||"Unsure"),"Frequency — "+v("frequency"),
-      "Starting point — "+field("budget").selectedOptions[0].textContent,
+    const msg = ["Hello Cherry Street Labs,","","What’s on our mind",v("workflow"),"",
+      ...(v("tools") ? ["Our tools — "+v("tools")] : []),
       "Reply to — "+v("email"),"Source — "+v("source")].join("\n");
     byId("message").value = msg;
     byId("compose").href = "mailto:ciao@cherrystreetlabs.com?subject=Project%20inquiry&body="+encodeURIComponent(msg);
