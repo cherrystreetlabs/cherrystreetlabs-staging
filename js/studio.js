@@ -106,3 +106,18 @@ for(const spread of document.querySelectorAll('.spread')){
   select(0);
   controls.hidden=false;
 }
+
+const comparison = document.querySelector('.compare');
+if (comparison) {
+  const line = document.querySelector('#decision p');
+  const status = document.querySelector('#decision small');
+  const remembered = [line.textContent, status.textContent];
+  const options = [...comparison.querySelectorAll('button')];
+  options.forEach((button,i) => button.addEventListener('click', () => {
+    options.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    comparison.closest('.home').querySelector('.saved-note').classList.toggle('ignored', i === 1);
+    [line.textContent,status.textContent] = i === 0 ? remembered :
+      ['You have a meeting request for Friday. Your calendar shows no other plans. Would you like to accept?', 'Waiting for your decision'];
+  }));
+  comparison.hidden = false;
+}

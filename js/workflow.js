@@ -30,6 +30,18 @@
   const form = byId("intake");
   if (!form) return;
   const field = name => form.elements.namedItem(name);
+  // Copy hints only. Never prefill the message or accept arbitrary URL text.
+  const prompts = new Map([
+    ["partners", "What would your client like to change?"],
+    ["contractors", "Where does billing get hard to check?"],
+    ["pricing", "What would you like us to estimate?"],
+    ["tavola", "What would you like customers to be able to do?"],
+    ["romulus", "What would you like an assistant to remember or prepare?"],
+    ["daylight", "Who needs to see the same work differently?"],
+    ["vesuvius", "Which decisions need a second set of eyes?"]
+  ]);
+  const prompt = prompts.get(params.get("topic"));
+  if (prompt) byId("prompt").textContent = prompt;
   field("source").value = entry || "direct";
   const active = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(RECEIVER) && !!window.crypto?.randomUUID && location.protocol === "https:";
   if (active) {
@@ -53,7 +65,7 @@
     }
     if (active) return; // normal form navigation. No local success state.
     event.preventDefault();
-    const msg = ["Hello Cherry Street Labs,","","What’s on our mind",v("workflow"),"",
+    const msg = ["Hello Cherry Street Labs,","",v("workflow"),"",
       ...(v("tools") ? ["Our tools — "+v("tools")] : []),
       "Reply to — "+v("email"),"Source — "+v("source")].join("\n");
     byId("message").value = msg;
