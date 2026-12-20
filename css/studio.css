@@ -128,7 +128,7 @@ header .contact{font:500 14px var(--sans);text-decoration:none;color:var(--red)}
 .case .lede{max-width:51ch;margin:25px auto 18px;font-size:18px}
 .case .credits{font-size:13px;color:var(--red)}
 .spread{margin:80px 0 48px}
-.spread h3{font-size:clamp(30px,4vw,47px);max-width:24ch;margin:auto}
+.spread h2{font-size:clamp(30px,4vw,47px);max-width:24ch;margin:auto}
 .choices{display:flex;justify-content:center;gap:clamp(15px,4vw,44px)}
 .choices button{font:normal clamp(19px,3vw,26px)/1.2 var(--serif);min-height:48px;border-bottom:1px solid transparent}
 .choices button[aria-pressed=true]{color:var(--red);border-color:currentColor}
@@ -222,21 +222,12 @@ header.mast nav a,.studio header.mast nav a{font-size:14px}
 .work10 h3{font-size:clamp(33px,3vw,46px)}
 .work10 a{transition:color .3s}
 .work10 a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.reel{margin:54px auto}
-.reel video{aspect-ratio:16/9;background:#faf8f5}
-.tavola-tour video{max-width:390px;margin:auto;aspect-ratio:390/720}
-.perspective{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin:64px auto;padding:40px 0;border-block:1px solid var(--line);text-align:left}
-.perspective blockquote{font:44px/1.1 var(--serif);margin:0;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
-.readings>div{margin-top:18px;font-size:15px}
-.readings b{display:block;font-size:13px;color:var(--red);margin-bottom:5px}
 @media(prefers-reduced-motion:no-preference){
  .work10 a:is(:hover,:focus-visible) .print{transform:translateY(-6px)}
 }
 @media(max-width:780px){
  .services10 .print{max-width:232px;margin-bottom:20px}
  .origin .shop{max-width:315px}
- .perspective{grid-template-columns:1fr;gap:28px}
- .perspective .print{max-width:390px;margin:auto}
  .work10{gap:44px 5%}
 }
 .spread .choices{align-items:start;max-width:770px;margin:42px auto 28px;gap:5%}
@@ -256,11 +247,36 @@ header.mast nav a,.studio header.mast nav a{font-size:14px}
  .spread .choices button{font-size:18px}
 }
 
-.reel video{width:100%;display:block}
-.reel figcaption{font-size:13px;line-height:1.5;color:var(--m);max-width:58ch;margin:18px auto 0}
 .case .portrait17{margin:40px auto 0;max-width:670px}
 .case .essay h2{font-size:clamp(32px,3vw,42px);margin:0 0 18px;text-wrap:pretty}
-.case .review-notes{border-top:1px solid var(--line);padding-top:44px;margin-bottom:24px}
 .fees .terms18{max-width:540px;margin:0 auto 42px}
 .fees .terms18 p{font-size:15px}
 .fees dl{margin:46px auto 36px}
+.work10 small{display:block;color:var(--red);font-size:13px;margin:22px 0 7px}
+.work10 h3{margin-top:0}
+.work10 h3 i{font:normal .56em/1 var(--sans);color:var(--red);vertical-align:middle}
+.work10 a>span:not(.print){max-width:38ch}
+.case.edition .credits{margin:16px auto 0;color:var(--m);font-size:14px}
+.projectlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+.projectlinks .quiet{color:var(--red)}
+.edition .plate{margin-top:28px}
+.edition .essay+.essay{margin-top:-15px}
+.edition .spread{margin:60px auto 36px}
+.edition .moments{min-height:6em}
+.edition .spread h2{font-size:clamp(32px,3.4vw,45px)}
+.edition .artnote{font-size:13px;color:var(--m)}
+.edition .following{margin:40px auto}
+.edition .essay+.following{margin-top:0}
+.edition .choices:not([hidden])+.moments{min-height:7em}
+@media(max-width:540px){
+ .edition .choices:not([hidden])+.moments{min-height:9.9em}
+ .work10 small{margin-top:16px}
+}
+
+.edition .plate img{height:auto}
+.edition .energy img{max-width:560px;padding:18px}
+.edition .choices:not([hidden])+.moments{min-height:6.6em}
+@media(max-width:540px){
+ .edition .choices:not([hidden])+.moments{min-height:8.25em}
+ .edition .table img{width:100%}
+}

@@ -71,7 +71,7 @@
       }else focus(el,el.closest('.cover')?650:0);
     }
   },{rootMargin:'0px 0px -7% 0px',threshold:.08});
-  const targets='main :is(h1,h2,h3,p,.plate,.choices,svg,.book,.quiet,.turn,.back,.work10 a>span,.print,.vista,.caption),.fees dl>div,header .contact';
+  const targets='main :is(h1,h2,h3,p,.plate,.choices,svg,.book,.quiet,.turn,.back,.work10 a>small,.work10 a>span,.print,.vista,.caption),.fees dl>div,header .contact';
   document.querySelectorAll(targets).forEach(el=>{
     if(el.closest('.plate') && !el.matches('.plate'))return;
     el.classList.add('waiting');
@@ -103,24 +103,4 @@ for(const spread of document.querySelectorAll('.spread')){
   buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
   select(0);
   controls.hidden=false;
-}
-
-// Load films near the reader. Honor pause, reduced motion and data saving.
-if(window.IntersectionObserver && !navigator.connection?.saveData){
-  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const started=new WeakSet();
-  const cinema=new IntersectionObserver(entries=>{
-    for(const {target:video,intersectionRatio} of entries){
-      if(intersectionRatio<.15){video.pause();continue;}
-      if(intersectionRatio<.6||started.has(video)||reduceMotion.matches||!video.paused)continue;
-      started.add(video);
-      video.muted=true;
-      video.play().catch(()=>{ /* Native controls remain available. */ });
-    }
-  },{threshold:[0,.15,.6]});
-  document.querySelectorAll('.reel video').forEach(video=>{
-    video.addEventListener('play',()=>started.add(video));
-    reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches)video.pause()});
-    cinema.observe(video);
-  });
 }
