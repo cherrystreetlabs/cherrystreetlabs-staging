@@ -326,3 +326,15 @@ header.mast nav a,.studio header.mast nav a{font-size:14px}
 
 #setup .lead{margin:20px 0 14px}
 #setup .feature+.textlink{margin-top:12px}
+
+.cover .brief-note{font-size:14px;color:var(--m);margin-top:14px}
+.audiences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;text-align:left;gap:5%;margin:64px auto 0;scroll-margin-top:40px}
+.audiences a{border-top:1px solid var(--line);padding:24px 0;display:grid;gap:9px;font:14px/1.55 var(--sans);color:var(--red)}
+.audiences strong{font:normal 29px/1.2 var(--serif);color:var(--ink)}
+.audiences a:hover span{text-decoration:underline;text-underline-offset:4px}
+:is(#agencies,#bookkeepers) .lead{margin:20px 0 16px}
+@media(max-width:780px){
+ .audiences{grid-template-columns:1fr;gap:0;margin:44px auto 0;max-width:420px}
+ .audiences a{padding:18px 0;gap:4px}
+ .cover .brief-note{margin-top:8px;font-size:13px}
+}

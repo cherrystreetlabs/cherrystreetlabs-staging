@@ -2,26 +2,53 @@
   "use strict";
   // Leave empty until a separate, authorized receiver passes the documented tests.
   const RECEIVER = "";
-  const labels = ["direct","contractor","partner","pricing","jobtread","instagram","tiktok","google","facebook","make","referral"];
   const params = new URLSearchParams(location.search);
-  const path = location.pathname.split("/").pop();
-  const roles = ["partner","contractor"];
-  const role = value => roles.includes(value) ? value : null;
-  const source = params.get("source");
-  const audience = role(params.get("audience")) || role(source) ||
-    (path === "partners.html" ? "partner" : path === "contractors.html" ? "contractor" : null);
-  const channel = [params.get("utm_source"),source].find(v => labels.includes(v) && !role(v));
-  const entry = channel || audience || (path === "pricing.html" ? "pricing" : null);
-  // Keep channel and audience distinct. Never propagate free text or personal data.
-  document.querySelectorAll('a[href]').forEach(a => {
-    const raw = a.getAttribute("href");
-    if (!/^[a-z]+\.html([?#]|$)/.test(raw)) return;
-    const url = new URL(raw,location.href);
-    if (audience) url.searchParams.set("audience",audience);
-    if (channel || (entry && raw.startsWith("brief.html"))) url.searchParams.set("source",entry);
-    if (raw.startsWith("brief.html") && audience) url.searchParams.set("topic",audience+"s");
-    a.setAttribute("href", raw.split(/[?#]/)[0]+url.search+url.hash);
-  });
+  const page = location.pathname.split("/").pop();
+  const roles = ["agency","bookkeeper","partner","contractor"];
+  const channels = ["direct","jobtread","instagram","tiktok","google","facebook","make","referral","email","linkedin","youtube","x","newsletter"];
+  const role = v => roles.includes(v) ? v : null;
+  const source = params.get("source")?.toLowerCase();
+  const channel = [params.get("utm_source")?.toLowerCase(),source].find(v => channels.includes(v));
+  // Only short campaign slugs, never arbitrary query strings or form contents.
+  const tags = new URLSearchParams();
+  if (channel) tags.set("utm_source",channel);
+  for (const key of ["utm_medium","utm_campaign","utm_content","utm_term","utm_id"]) {
+    const value = params.get(key);
+    if (/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(value || "")) tags.set(key,value);
+  }
+  const sections = {"#agencies":"agency","#bookkeepers":"bookkeeper"};
+  const initial = role(params.get("audience")) || role(source) ||
+    (page === "partners.html" ? "partner" : page === "contractors.html" ? "contractor" : null);
+  const links = [...document.querySelectorAll("a[href]")].map(a => [a,a.getAttribute("href")]);
+  function route() {
+    const current = (page === "partners.html" && sections[location.hash]) || initial;
+    for (const [a,raw] of links) {
+      const booking = raw.startsWith("https://calendly.com/ciao-cherrystreetlabs/");
+      if (!booking && !/^[a-z]+\.html([?#]|$)/.test(raw)) continue;
+      const url = new URL(raw,location.href);
+      tags.forEach((v,k)=>url.searchParams.set(k,v));
+      if (booking) {
+        a.href=url.href;
+        continue;
+      }
+      const dest = raw.split(/[?#]/)[0];
+      // Explicit destinations switch intent. A demo embedded in the partner path does not.
+      let next = role(url.searchParams.get("audience")) || current;
+      if (dest === "partners.html") next = sections[url.hash] || "partner";
+      if (dest === "contractors.html" && !url.searchParams.has("audience")) next = "contractor";
+      if (next) url.searchParams.set("audience",next);
+      if (dest === "brief.html") {
+        if (next) url.searchParams.set("topic", next === "agency" ? "agencies" : next+"s");
+        const origin = channel || next || (page === "pricing.html" ? "pricing" : null);
+        if (origin) url.searchParams.set("source",origin);
+      }
+      a.setAttribute("href",dest+url.search+url.hash);
+    }
+  }
+  route();
+  if (page === "partners.html") window.addEventListener("hashchange",route);
+  const audience = initial;
+  const entry = channel || audience || (source === "pricing" ? "pricing" : null);
   const rows = Array.from(document.querySelectorAll("[data-row]"));
   rows.forEach(b => b.addEventListener("click", () => {
     rows.forEach(row => {
@@ -36,6 +63,8 @@
   // Copy hints only. Never prefill the message or accept arbitrary URL text.
   const prompts = new Map([
     ["partners", "What would your client like to change?"],
+    ["agencies", "What feature is approved, what’s the stack, and when is it due?"],
+    ["bookkeepers", "Which check do you repeat for your clients at close?"],
     ["contractors", "Where does billing get hard to check?"],
     ["pricing", "What would you like us to estimate?"],
     ["tavola", "What would you like customers to be able to do?"],
@@ -43,7 +72,7 @@
     ["daylight", "Who needs to see the same work differently?"],
     ["vesuvius", "Which decisions need a second set of eyes?"]
   ]);
-  const prompt = prompts.get(audience ? audience+"s" : params.get("topic"));
+  const prompt = prompts.get(audience === "agency" ? "agencies" : audience ? audience+"s" : params.get("topic"));
   if (prompt) byId("prompt").textContent = prompt;
   field("source").value = entry || "direct";
   const active = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(RECEIVER) && !!window.crypto?.randomUUID && location.protocol === "https:";
@@ -70,7 +99,8 @@
     event.preventDefault();
     const msg = ["Hello Cherry Street Labs,","",v("workflow"),"",
       ...(v("tools") ? ["Our tools — "+v("tools")] : []),
-      "Reply to — "+v("email"),"Source — "+v("source"), ...(audience ? ["Audience — "+audience] : [])].join("\n");
+      "Reply to — "+v("email"),"Source — "+v("source"), ...(audience ? ["Audience — "+audience] : []),
+      ...[...tags].filter(([k])=>k!=="utm_source").map(([k,v])=>k+" — "+v)].join("\n");
     byId("message").value = msg;
     byId("compose").href = "mailto:ciao@cherrystreetlabs.com?subject=Project%20inquiry&body="+encodeURIComponent(msg);
     byId("draft").hidden = false;
