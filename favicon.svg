@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#A0001B"/>
-  <text
-    x="16"
-    y="23"
-    font-family="Georgia, serif"
-    font-size="18"
-    font-weight="400"
-    text-anchor="middle"
-    fill="white"
-  >C</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<rect width="160" height="160" rx="34" fill="#fff"/>
+<g transform="translate(5 11)" fill="none" stroke="#bb1530" stroke-width="8" stroke-linecap="round">
+<path d="M43 83Q84 54 92 12Q84 38 111 69"/>
+<path fill="#bb1530" d="M87 24Q50 9 15 47Q62 50 87 24M41 81C8 65 6 122 37 125C74 130 82 73 46 82ZM106 67C79 51 75 105 108 108C145 111 149 54 111 68Z"/>
+<path stroke="white" stroke-width="6" d="M27 99Q26 91 33 90M96 84Q95 77 101 76"/>
+</g></svg>

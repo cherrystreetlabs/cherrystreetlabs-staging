@@ -4,20 +4,23 @@
   const RECEIVER = "";
   const labels = ["direct","contractor","partner","pricing","jobtread","instagram","tiktok","google","facebook","make","referral"];
   const params = new URLSearchParams(location.search);
-  const supplied = params.get("source") || params.get("utm_source");
   const path = location.pathname.split("/").pop();
-  const entry = labels.includes(supplied) ? supplied : null;
-  const pageSource = {"pricing.html":"pricing","partners.html":"partner","contractors.html":"contractor"}[path];
-  // Propagate a single approved label on this navigation only. No persistent IDs.
+  const roles = ["partner","contractor"];
+  const role = value => roles.includes(value) ? value : null;
+  const source = params.get("source");
+  const audience = role(params.get("audience")) || role(source) ||
+    (path === "partners.html" ? "partner" : path === "contractors.html" ? "contractor" : null);
+  const channel = [params.get("utm_source"),source].find(v => labels.includes(v) && !role(v));
+  const entry = channel || audience || (path === "pricing.html" ? "pricing" : null);
+  // Keep channel and audience distinct. Never propagate free text or personal data.
   document.querySelectorAll('a[href]').forEach(a => {
     const raw = a.getAttribute("href");
     if (!/^[a-z]+\.html([?#]|$)/.test(raw)) return;
     const url = new URL(raw,location.href);
-    const label = entry || (raw.startsWith("brief.html") && pageSource);
-    if (label) {
-      url.searchParams.set("source", label);
-      a.setAttribute("href", raw.split(/[?#]/)[0]+url.search+url.hash);
-    }
+    if (audience) url.searchParams.set("audience",audience);
+    if (channel || (entry && raw.startsWith("brief.html"))) url.searchParams.set("source",entry);
+    if (raw.startsWith("brief.html") && audience) url.searchParams.set("topic",audience+"s");
+    a.setAttribute("href", raw.split(/[?#]/)[0]+url.search+url.hash);
   });
   const rows = Array.from(document.querySelectorAll("[data-row]"));
   rows.forEach(b => b.addEventListener("click", () => {
@@ -40,7 +43,7 @@
     ["daylight", "Who needs to see the same work differently?"],
     ["vesuvius", "Which decisions need a second set of eyes?"]
   ]);
-  const prompt = prompts.get(params.get("topic"));
+  const prompt = prompts.get(audience ? audience+"s" : params.get("topic"));
   if (prompt) byId("prompt").textContent = prompt;
   field("source").value = entry || "direct";
   const active = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(RECEIVER) && !!window.crypto?.randomUUID && location.protocol === "https:";
@@ -67,7 +70,7 @@
     event.preventDefault();
     const msg = ["Hello Cherry Street Labs,","",v("workflow"),"",
       ...(v("tools") ? ["Our tools — "+v("tools")] : []),
-      "Reply to — "+v("email"),"Source — "+v("source")].join("\n");
+      "Reply to — "+v("email"),"Source — "+v("source"), ...(audience ? ["Audience — "+audience] : [])].join("\n");
     byId("message").value = msg;
     byId("compose").href = "mailto:ciao@cherrystreetlabs.com?subject=Project%20inquiry&body="+encodeURIComponent(msg);
     byId("draft").hidden = false;
