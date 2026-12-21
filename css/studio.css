@@ -280,3 +280,22 @@ header.mast nav a,.studio header.mast nav a{font-size:14px}
  .edition .choices:not([hidden])+.moments{min-height:8.25em}
  .edition .table img{width:100%}
 }
+
+/* Studio tools and buyer paths */
+.service-tool{display:block;margin:0 auto 23px;width:112px;height:84px;color:var(--ink)}
+.paths{max-width:820px}
+.paths h2{max-width:21ch;margin:0 auto clamp(36px,5vw,62px)}
+.paths>a,.paths summary{display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;cursor:pointer;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:clamp(23px,2.2vw,30px);line-height:1.18;padding:25px 0}
+.paths>a,.paths details{border-top:1px solid var(--line)}
+.paths>a:last-child,.paths details:last-child{border-bottom:1px solid var(--line)}
+.paths small{font:500 14px/1.5 var(--sans);color:var(--red);white-space:nowrap}
+.paths>a:hover small{text-decoration:underline;text-underline-offset:5px}
+.paths summary::-webkit-details-marker{display:none}
+.paths summary:after{content:'+';color:var(--red);font:400 23px var(--sans)}
+.paths details[open] summary:after{content:'−'}
+.paths details p{margin:0 0 25px;max-width:64ch;text-align:left;font-size:16px}
+.paths summary:hover{color:var(--red)}
+@media(max-width:680px){
+ .paths>a{flex-direction:column;align-items:flex-start;gap:8px}
+ .service-tool{width:96px;height:72px;margin-bottom:14px}
+}
