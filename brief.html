@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#ffffff">
 
 <link rel="stylesheet" href="css/workflow.css">
-<script defer src="js/workflow.js?v=27"></script><link rel="stylesheet" href="css/studio.css?v=27"></head>
+<script defer src="js/workflow.js?v=29"></script><link rel="stylesheet" href="css/studio.css?v=29"></head>
 <body class="support"><a href="#main" class="skip">Skip to content</a>
 <header class="wrap mast"><a href="index.html" class="word" aria-label="Cherry Street Labs home"><img src="assets/csl/signature.svg" width="174" height="33" alt="Cherry Street Labs"></a><nav aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#who-we-are">Our story</a><a href="pricing.html">Pricing</a></nav><a class="contact" href="https://calendly.com/ciao-cherrystreetlabs/30min">Book a call <span>↗</span></a></header>
 
@@ -45,7 +45,17 @@
 <div>
 <form id="intake" hidden method="post" action="#draft">
 
-<label><span id="prompt">What would you like to build or change?</span>
+<label>What kind of help do you need? <small>Optional</small>
+<select id="need">
+<option value="">Not sure yet</option>
+<option value="product">Build a product or feature</option>
+<option value="agency">Support my agency</option>
+<option value="process">Automate a process</option>
+<option value="bookkeeper">Review client billing</option>
+<option value="contractor">Check job invoices</option>
+<option value="other">Something else</option>
+</select></label>
+<label><span id="prompt" aria-live="polite">What would you like to build or change?</span>
 <textarea required name="workflow" rows="4" maxlength="600" placeholder="A couple of sentences is plenty. No technical brief needed."></textarea></label>
 
 <label>Tools you use <small>Optional</small>

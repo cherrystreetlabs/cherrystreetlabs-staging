@@ -39,7 +39,7 @@
       if (next) url.searchParams.set("audience",next);
       if (dest === "brief.html") {
         if (next) url.searchParams.set("topic", next === "agency" ? "agencies" : next+"s");
-        const origin = channel || next || (page === "pricing.html" ? "pricing" : null);
+        const origin = channel || "direct";
         if (origin) url.searchParams.set("source",origin);
       }
       a.setAttribute("href",dest+url.search+url.hash);
@@ -48,7 +48,7 @@
   route();
   if (page === "partners.html") window.addEventListener("hashchange",route);
   const audience = initial;
-  const entry = channel || audience || (source === "pricing" ? "pricing" : null);
+  const entry = channel || "direct";
   const rows = Array.from(document.querySelectorAll("[data-row]"));
   rows.forEach(b => b.addEventListener("click", () => {
     rows.forEach(row => {
@@ -72,9 +72,26 @@
     ["daylight", "Who needs to see the same work differently?"],
     ["vesuvius", "Which decisions need a second set of eyes?"]
   ]);
-  const prompt = prompts.get(audience === "agency" ? "agencies" : audience ? audience+"s" : params.get("topic"));
-  if (prompt) byId("prompt").textContent = prompt;
-  field("source").value = entry || "direct";
+  const need = byId("need");
+  const question = byId("prompt");
+  const generic = question.textContent;
+  const topic = params.get("topic");
+  const choices = {
+    agency: prompts.get("agencies"), bookkeeper: prompts.get("bookkeepers"),
+    contractor: prompts.get("contractors"),
+    product: "What would you like people to be able to do?",
+    process: "Which part of the work takes the most time?",
+    other: generic
+  };
+  if (audience && Object.hasOwn(choices, audience)) need.value = audience;
+  const updatePrompt = () => {
+    question.textContent = choices[need.value] || generic;
+    byId("draft").hidden = true;
+  };
+  if (need.value) updatePrompt();
+  else question.textContent = prompts.get(audience === "partner" ? "partners" : topic) || generic;
+  need.addEventListener("change", updatePrompt);
+  field("source").value = entry;
   const active = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(RECEIVER) && !!window.crypto?.randomUUID && location.protocol === "https:";
   if (active) {
     form.action = RECEIVER;
@@ -97,9 +114,11 @@
     }
     if (active) return; // normal form navigation. No local success state.
     event.preventDefault();
+    const selected = role(need.value) || (!need.value && audience === "partner" ? "partner" : null);
     const msg = ["Hello Cherry Street Labs,","",v("workflow"),"",
       ...(v("tools") ? ["Our tools — "+v("tools")] : []),
-      "Reply to — "+v("email"),"Source — "+v("source"), ...(audience ? ["Audience — "+audience] : []),
+      "Reply to — "+v("email"),"Source — "+v("source"), ...(selected ? ["Audience — "+selected] : []),
+      ...(need.value ? ["Help — "+need.selectedOptions[0].textContent] : []),
       ...[...tags].filter(([k])=>k!=="utm_source").map(([k,v])=>k+" — "+v)].join("\n");
     byId("message").value = msg;
     byId("compose").href = "mailto:ciao@cherrystreetlabs.com?subject=Project%20inquiry&body="+encodeURIComponent(msg);
